@@ -10,7 +10,7 @@ cd kaist_dfmba8_jeonbanhoney
 python -m venv .venv
 source .venv/bin/activate          # 윈도우: .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest                             # 테스트 30개가 통과하면 환경이 맞는 것
+pytest                             # 테스트 56개가 통과하면 환경이 맞는 것
 python -m jeoningu demo            # 합성 데이터로 전체 파이프라인이 도는지 확인
 ```
 

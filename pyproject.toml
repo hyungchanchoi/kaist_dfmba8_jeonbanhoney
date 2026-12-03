@@ -21,7 +21,7 @@ dependencies = [
 [project.optional-dependencies]
 # LLM 채점(주 방법)과 번역에 사용
 llm = ["anthropic>=0.40", "openai>=1.40"]
-# 번역본에 VADER, FinBERT를 적용하는 교차 검증용
+# 한국어 FinBERT(snunlp/KR-FinBert-SC) 등 원문 감성 모델용. 번역본 교차 검증(VADER)에도 사용
 nlp = ["nltk>=3.8", "transformers>=4.40", "torch>=2.2"]
 dev = ["pytest>=8", "statsmodels>=0.14"]
 

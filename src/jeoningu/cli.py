@@ -1,7 +1,7 @@
 """명령줄 진입점.  python -m jeoningu <명령>   (또는 pip install -e . 후 jeoningu <명령>)
 
 단계:  collect, prices(Yahoo 수익률) → preprocess → mentions → tone → analyze → report   (한 번에: all)
-점검:  demo (합성 데이터), label-sample / validate (사람 라벨 검증)
+점검:  demo (합성 데이터), label-sample / validate (사람 라벨 검증), pilot (영상 단위 일별 파일럿), pilot-stock (종목-발언 단위)
 """
 from __future__ import annotations
 
@@ -147,6 +147,74 @@ def cmd_demo(cfg: Config, args) -> None:
     print(f"보고서: {Path(args.out) / 'report.md'}")
 
 
+def cmd_pilot(cfg: Config, args) -> None:
+    import json
+
+    from .analysis.pilot import EVENT_STOCKS, MARKET_TICKER, finbert_sentence_scores, run_pilot
+    from .returns.data import download_daily
+
+    videos = _load_videos(cfg, args.videos)
+    sentences = _read(cfg.path("sentences"))
+    stance = _read(Path(args.stance))
+    finbert = finbert_sentence_scores(sentences, cache_path=cfg.root / "data/interim/finbert_sentences.csv")
+
+    # 시장모형 추정(사건 전 120거래일)을 위해 첫 영상보다 약 250일 앞에서부터 받습니다.
+    pub = pd.to_datetime(videos["published_at"], utc=True)
+    start = (pub.min() - pd.Timedelta(days=250)).strftime("%Y-%m-%d")
+    end = (pd.Timestamp.now() + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    daily, failed = download_daily([MARKET_TICKER, *EVENT_STOCKS], start, end)
+    if MARKET_TICKER in failed:
+        raise RuntimeError("코스피 지수(^KS11) 가격을 받지 못했습니다. 인터넷 연결을 확인하세요.")
+    prices = pd.DataFrame({t: d["Close"] for t, d in daily.items()})
+    prices.index = pd.DatetimeIndex(prices.index).tz_localize(None).normalize()
+    res = run_pilot(videos, sentences, stance, prices, args.out, finbert)
+    print(json.dumps({k: res[k] for k in ["n_main", "period", "leadlag_corr", "direction_fwd5", "weekly"]},
+                     ensure_ascii=False, indent=1, default=str))
+    print(f"결과: {Path(args.out)}")
+
+
+# 사례 분석 대상(영상, 종목): 상승 전망을 낸 대표 사례
+STOCK_CASES = [("4A85vVs_-nc", "000660.KS"), ("RCKfTBlfOXk", "005930.KS"), ("LyFvZgS3zsA", "000660.KS"),
+               ("gZ_gqNms9JQ", "000660.KS"), ("gkleSMwnyjw", "000660.KS"), ("HRs6rImaAcA", "005930.KS")]
+
+
+def cmd_pilot_stock(cfg: Config, args) -> None:
+    import json
+
+    from .analysis.pilot import MARKET_TICKER, finbert_sentence_scores, video_tone_table
+    from .analysis.stock_level import KOSDAQ_TICKER, run_stock_level, stock_mentions, stock_patterns
+    from .returns.data import download_daily
+
+    videos = _load_videos(cfg, args.videos)
+    videos = videos[videos["transcript_status"] == "success"].drop(columns=["transcript", "description"],
+                                                                     errors="ignore")
+    vstance = _read(Path(args.video_stance))
+    videos = videos.merge(vstance[["video_id", "guest"]], on="video_id", how="left")
+    stance = _read(Path(args.stance))
+    sentences = _read(cfg.path("sentences"))
+    finbert = finbert_sentence_scores(sentences, cache_path=cfg.root / "data/interim/finbert_sentences.csv")
+    _, scored = video_tone_table(sentences, finbert)
+    universe = pd.read_csv(cfg.root / "config/universe.csv")
+    mentions = stock_mentions(scored, stock_patterns(universe))
+
+    codes = sorted(set(stance.loc[stance["stance"].notna(), "code"]) | set(mentions["code"]))
+    pub = pd.to_datetime(videos["published_at"], utc=True)
+    start = (pub.min() - pd.Timedelta(days=250)).strftime("%Y-%m-%d")
+    end = (pd.Timestamp.now() + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    daily, failed = download_daily([MARKET_TICKER, KOSDAQ_TICKER, *codes], start, end)
+    if MARKET_TICKER in failed:
+        raise RuntimeError("코스피 지수(^KS11) 가격을 받지 못했습니다. 인터넷 연결을 확인하세요.")
+    prices = pd.DataFrame({t: d["Close"] for t, d in daily.items()})
+    prices.index = pd.DatetimeIndex(prices.index).tz_localize(None).normalize()
+    res = run_stock_level(stance, videos, prices, args.out, mentions=mentions, cases=STOCK_CASES)
+    print(json.dumps({k: res[k] for k in ["n_pairs", "n_with_stance", "by_stock", "stance_counts", "runup"]},
+                     ensure_ascii=False, indent=1, default=str))
+    for k, rows in res["horizon"].items():
+        print(f"\n[{k}]")
+        print(pd.DataFrame(rows).to_string(index=False))
+    print(f"결과: {Path(args.out)}")
+
+
 def cmd_label_sample(cfg: Config, args) -> None:
     from .analysis.validation import make_label_sample
 
@@ -208,6 +276,20 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--planted-market", type=float, default=0.0, help="심어 둘 시장 효과(톤 부호당)")
     s.add_argument("--seed", type=int, default=0)
     s.set_defaults(fn=cmd_demo)
+
+    s = sub.add_parser("pilot", help="영상 단위 파일럿: 영상별 전망 vs 코스피·종목 일별 수익률(FinBERT, 네트워크 필요)")
+    s.add_argument("--videos", help="수집 결과 CSV(기본: paths.raw_videos)")
+    s.add_argument("--stance", default="pilot/llm_stance.csv", help="영상별 전망 점수 CSV(video_id, stance, guest)")
+    s.add_argument("--out", default="outputs/pilot")
+    s.set_defaults(fn=cmd_pilot)
+
+    s = sub.add_parser("pilot-stock", help="종목-발언 단위 파일럿: 종목별 전망 vs 그 종목의 기간별 수익률(네트워크 필요)")
+    s.add_argument("--videos", help="수집 결과 CSV(기본: 설정의 videos 경로)")
+    s.add_argument("--stance", default="pilot/llm_stance_stock.csv",
+                   help="종목-영상별 전망 CSV(code, name, video_id, stance)")
+    s.add_argument("--video-stance", default="pilot/llm_stance.csv", help="게스트 여부(guest)를 읽을 영상별 CSV")
+    s.add_argument("--out", default="outputs/pilot_stock")
+    s.set_defaults(fn=cmd_pilot_stock)
 
     s = sub.add_parser("label-sample", help="사람 라벨링용 문장 표본 만들기")
     s.add_argument("--n", type=int, default=100)
