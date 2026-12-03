@@ -69,6 +69,11 @@ pytest                                               # 단위 테스트 + 종단
 
 비밀 값은 환경변수로 줍니다(`.env.example` 참고): `YOUTUBE_API_KEY`, 그리고 LLM 채점을 쓸 때 `ANTHROPIC_API_KEY` 또는 `OPENAI_API_KEY`.
 
+### 파일럿: 영상 단위 일별 분석
+
+자막이 몇 달치뿐일 때는 `python -m jeoningu pilot` 으로 영상별 전망 점수를 코스피·종목의 일별 수익률과 비교할 수 있습니다(FinBERT 사용 시 `pip install -e ".[dev,nlp]"`).
+80편(2026년 6~12월) 결과와 교수님 피드백 반영 현황은 [pilot/README.md](pilot/README.md) 에 있습니다.
+
 ### 2) 실행
 
 ```bash

@@ -1,7 +1,7 @@
 """명령줄 진입점.  python -m jeoningu <명령>   (또는 pip install -e . 후 jeoningu <명령>)
 
 단계:  collect, prices(Yahoo 수익률) → preprocess → mentions → tone → analyze → report   (한 번에: all)
-점검:  demo (합성 데이터), label-sample / validate (사람 라벨 검증)
+점검:  demo (합성 데이터), label-sample / validate (사람 라벨 검증), pilot (영상 단위 일별 파일럿)
 """
 from __future__ import annotations
 
@@ -147,6 +147,32 @@ def cmd_demo(cfg: Config, args) -> None:
     print(f"보고서: {Path(args.out) / 'report.md'}")
 
 
+def cmd_pilot(cfg: Config, args) -> None:
+    import json
+
+    from .analysis.pilot import EVENT_STOCKS, MARKET_TICKER, finbert_sentence_scores, run_pilot
+    from .returns.data import download_daily
+
+    videos = _load_videos(cfg, args.videos)
+    sentences = _read(cfg.path("sentences"))
+    stance = _read(Path(args.stance))
+    finbert = finbert_sentence_scores(sentences, cache_path=cfg.root / "data/interim/finbert_sentences.csv")
+
+    # 시장모형 추정(사건 전 120거래일)을 위해 첫 영상보다 약 250일 앞에서부터 받습니다.
+    pub = pd.to_datetime(videos["published_at"], utc=True)
+    start = (pub.min() - pd.Timedelta(days=250)).strftime("%Y-%m-%d")
+    end = (pd.Timestamp.now() + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    daily, failed = download_daily([MARKET_TICKER, *EVENT_STOCKS], start, end)
+    if MARKET_TICKER in failed:
+        raise RuntimeError("코스피 지수(^KS11) 가격을 받지 못했습니다. 인터넷 연결을 확인하세요.")
+    prices = pd.DataFrame({t: d["Close"] for t, d in daily.items()})
+    prices.index = pd.DatetimeIndex(prices.index).tz_localize(None).normalize()
+    res = run_pilot(videos, sentences, stance, prices, args.out, finbert)
+    print(json.dumps({k: res[k] for k in ["n_main", "period", "leadlag_corr", "direction_fwd5", "weekly"]},
+                     ensure_ascii=False, indent=1, default=str))
+    print(f"결과: {Path(args.out)}")
+
+
 def cmd_label_sample(cfg: Config, args) -> None:
     from .analysis.validation import make_label_sample
 
@@ -208,6 +234,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--planted-market", type=float, default=0.0, help="심어 둘 시장 효과(톤 부호당)")
     s.add_argument("--seed", type=int, default=0)
     s.set_defaults(fn=cmd_demo)
+
+    s = sub.add_parser("pilot", help="영상 단위 파일럿: 영상별 전망 vs 코스피·종목 일별 수익률(FinBERT, 네트워크 필요)")
+    s.add_argument("--videos", help="수집 결과 CSV(기본: paths.raw_videos)")
+    s.add_argument("--stance", default="pilot/llm_stance.csv", help="영상별 전망 점수 CSV(video_id, stance, guest)")
+    s.add_argument("--out", default="outputs/pilot")
+    s.set_defaults(fn=cmd_pilot)
 
     s = sub.add_parser("label-sample", help="사람 라벨링용 문장 표본 만들기")
     s.add_argument("--n", type=int, default=100)
