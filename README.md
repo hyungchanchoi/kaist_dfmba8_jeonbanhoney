@@ -97,6 +97,46 @@ python -m jeoningu label-sample --n 100      # data/labels/human_labels.csv 생�
 python -m jeoningu validate                  # 라벨러 간 일치도(kappa)와 모델-사람 상관
 ```
 
+## 팀원용 안내: Claude 클라우드 세션에서 분석하기
+
+저장소가 공개라서 팀원 각자 Claude 계정(claude.ai/code)의 클라우드 세션으로 불러와 같은 분석을 돌릴 수 있습니다. 로컬 PC에서 작업할 때의 안내는 [CONTRIBUTING.md](CONTRIBUTING.md) 에 있습니다.
+
+**1. 저장소 불러오기**
+- claude.ai/code 에서 GitHub 를 연결하고, 새 세션을 만들 때 이 저장소를 고릅니다.
+- 읽고 분석만 할 때는 권한이 필요 없습니다. 코드를 고쳐 push 하려면 저장소 관리자가 협업자(collaborator)로 초대해야 하고, 본인 계정에 Claude GitHub App 권한이 있어야 합니다.
+
+**2. 데이터 올리기**
+- 자막 CSV 는 저작권 때문에 저장소에 없습니다(`data/` 는 `.gitignore` 로 제외). 팀 드라이브에서 받은 CSV 를 세션에 올리고 `data/raw/videos.csv` 로 두세요.
+- 저장소에 있는 것은 코드, 테스트, LLM 채점 결과(`pilot/llm_stance.csv`, `pilot/llm_stance_stock.csv`), 그림, 보고서입니다.
+
+**3. 네트워크 허용 목록**
+
+클라우드 환경은 기본적으로 외부 접속이 제한됩니다. 세션 제목 표시줄의 클라우드 환경 메뉴 → Edit → Network access 의 Allowed domains 에 아래 주소를 넣으세요([안내 문서](https://code.claude.com/docs/en/cloud-environments#network-access)). 세션에서 Claude 에게 "이 주소들을 허용해 달라"고 하면 변경을 제안하고, 승인만 누르면 됩니다.
+
+| 용도 | 허용할 주소 |
+|---|---|
+| 주가(Yahoo Finance) | `query1.finance.yahoo.com`, `query2.finance.yahoo.com`, `fc.yahoo.com` |
+| FinBERT 모델(Hugging Face) | `huggingface.co`, `cdn-lfs.huggingface.co`, `cdn-lfs.hf.co`, `cas-bridge.xethub.hf.co`, `transfer.xethub.hf.co`, `us.aws.cdn.hf.co`, `us.gcp.cdn.hf.co` |
+| PyTorch 설치 | `download.pytorch.org`, `download-r2.pytorch.org` |
+
+**4. 실행**
+
+```bash
+pip install -e ".[dev,nlp]"
+pytest -q                                                   # 테스트 56개 통과 확인
+python -m jeoningu preprocess --videos data/raw/videos.csv  # data/interim/sentences.csv
+export HF_HUB_DISABLE_XET=1                                 # FinBERT 다운로드가 멈추지 않게
+python -m jeoningu pilot --videos data/raw/videos.csv       # 시장 수준 → outputs/pilot/
+python -m jeoningu pilot-stock --videos data/raw/videos.csv # 종목 수준 → outputs/pilot_stock/
+```
+
+**5. 결과가 같게 나오는 조건**
+- LLM 채점은 저장소의 CSV 를 그대로 읽으므로 같은 점수가 들어갑니다.
+- FinBERT 는 각자 다시 계산하지만 같은 모델이라 결과도 같습니다.
+- 주가는 실행 시점에 새로 받습니다. Yahoo 데이터가 수정되거나 기간 끝이 늘어나면 최근 사건의 +20일 수익률 같은 값이 조금 달라질 수 있습니다.
+
+**주의**: 자막 원문, `data/`, `outputs/` 는 커밋하지 마세요. 커밋 전에 `git status` 로 올라갈 파일을 확인하세요.
+
 ## 폴더 구조
 
 ```
