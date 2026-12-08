@@ -72,7 +72,7 @@ pytest                                               # 단위 테스트 + 종단
 ### 파일럿: 영상 단위 일별 분석
 
 자막이 몇 달치뿐일 때는 `python -m jeoningu pilot`(영상별 시장 전망 vs 코스피)과 `python -m jeoningu pilot-stock`(종목-발언 단위, 기간별 CAR, 사례)으로 일별 수익률과 비교할 수 있습니다(FinBERT 사용 시 `pip install -e ".[dev,nlp]"`).
-80편(2026년 6~12월) 결과와 교수님 피드백 반영 현황은 [pilot/README.md](pilot/README.md) 에 있습니다.
+자막 368편(2025년 1월~2026년 12월) 결과와 교수님 피드백 반영 현황은 [pilot/README.md](pilot/README.md) 에 있습니다.
 
 ### 2) 실행
 

@@ -244,3 +244,12 @@ def test_sentence_table_skips_failed_transcripts():
     ])
     st = build_sentence_table(v)
     assert set(st["video_id"]) == {"a"} and len(st) == 2
+
+
+def test_split_sentences_without_punctuation():
+    # 자동 자막처럼 마침표가 거의 없는 긴 글은 종결어미 뒤에서 나눈다
+    text = "오늘 코스피가 많이 올랐습니다 외국인이 많이 샀거든요 그래서 조심해야 됩니다 " * 5
+    parts = split_sentences(text)
+    assert len(parts) == 15
+    assert parts[0] == "오늘 코스피가 많이 올랐습니다"
+    assert all(len(p) < 100 for p in parts)

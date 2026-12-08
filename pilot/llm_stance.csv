@@ -2,80 +2,368 @@ video_id,stance,guest,note
 RCKfTBlfOXk,,0,JTBC 재무 - 시장 전망 없음
 t_y6I_39KRo,,0,스페이스X 청약 - 시장 전망 없음
 L5QZLAhf40A,,0,스페이스X - 국내 시장 전망 없음
-2hRIYnUkl2M,-1,0,FOMC 매파 - 부정
-uhGq5Hy4T90,0,0,흔들리지만 쉽게 공격받지 않을 것 - 혼재
-vvqib5E_bNc,-1,0,호르무즈 재봉쇄 월요일 증시 우려
-6c9ArYBcqkQ,0,0,연기금 매도가 무조건 하락은 아님 - 중립
-HRs6rImaAcA,-1,0,수상한 하락 - 하락장 지속 시사
-Ri_4ie6CG-Q,0,0,마삼룰 방어 규칙 소개 - 중립
-tzyOTsAAD1E,0,0,마이크론 실적 예상 - 중립
-4A85vVs_-nc,1,0,마이크론 서프라이즈 삼전닉스 긍정
-9tU490Ru2zE,-1,0,메모리발 물가 충격 - 부정
-cKxMaMeIHbI,-1,0,유가 메모리 오픈AI 악재
-Vw1H6B6YBdM,1,0,코스닥 투자해도 될 것 - 긍정
-cLG0bCzAp30,-1,0,단기적으로 증시 떨어질 것
-tpWWgzFGalk,-1,0,실적 좋아도 급락 - 부정
-9aMy-jGeQCI,-2,1,게스트: 삼전닉스 팔아야
+2hRIYnUkl2M,-1.0,0,FOMC 매파 - 부정
+uhGq5Hy4T90,0.0,0,흔들리지만 쉽게 공격받지 않을 것 - 혼재
+vvqib5E_bNc,-1.0,0,호르무즈 재봉쇄 월요일 증시 우려
+6c9ArYBcqkQ,0.0,0,연기금 매도가 무조건 하락은 아님 - 중립
+HRs6rImaAcA,-1.0,0,수상한 하락 - 하락장 지속 시사
+Ri_4ie6CG-Q,0.0,0,마삼룰 방어 규칙 소개 - 중립
+tzyOTsAAD1E,0.0,0,마이크론 실적 예상 - 중립
+4A85vVs_-nc,1.0,0,마이크론 서프라이즈 삼전닉스 긍정
+9tU490Ru2zE,-1.0,0,메모리발 물가 충격 - 부정
+cKxMaMeIHbI,-1.0,0,유가 메모리 오픈AI 악재
+Vw1H6B6YBdM,1.0,0,코스닥 투자해도 될 것 - 긍정
+cLG0bCzAp30,-1.0,0,단기적으로 증시 떨어질 것
+tpWWgzFGalk,-1.0,0,실적 좋아도 급락 - 부정
+9aMy-jGeQCI,-2.0,1,게스트: 삼전닉스 팔아야
 1ItIh79wrD8,,1,게스트: 미국주식 매수 - 국내 시장 전망 없음
-yjNCMAGVfHY,1,0,큰 반등 한 번은 나올 것
-fYvSScmHsY0,-1,0,반등 실패 외국인 복귀 가능성 낮음
+yjNCMAGVfHY,1.0,0,큰 반등 한 번은 나올 것
+fYvSScmHsY0,-1.0,0,반등 실패 외국인 복귀 가능성 낮음
 gOFGaBOc7QQ,,0,투자 심리 설명 - 전망 없음
 Bdyule07-wQ,,0,정모 - 전망 없음
-RkOlI_Wy1uU,-1,0,레버리지 ADR가 코스피를 망쳤다
-rV9xWu5JQw4,-1,0,코스피 진짜 하락 이유 - 반등 있어도 분산
-yV_ZDjG8Rl0,-1,0,악재 초입 경기민감주 비중 축소
-xduBTqb_mXM,1,0,소버린AI 장기 상승 사이클
+RkOlI_Wy1uU,-1.0,0,레버리지 ADR가 코스피를 망쳤다
+rV9xWu5JQw4,-1.0,0,코스피 진짜 하락 이유 - 반등 있어도 분산
+yV_ZDjG8Rl0,-1.0,0,악재 초입 경기민감주 비중 축소
+xduBTqb_mXM,1.0,0,소버린AI 장기 상승 사이클
 SyPBMHY4YyA,,0,구글 현금흐름 - 국내 시장 전망 없음
-SBCrZo3gCL4,-1,0,쌓여가는 악재 for 코스피
-LyFvZgS3zsA,1,0,단기 바닥 가능성 코스피 장기 높게 유지
-DHlz2aQyuoU,-1,0,하락 근본 이유 반등 상방 막힘
-xDYmW4iFXcY,0,1,게스트: 고점 매수 경험 - 혼재
-kOHx5CtJARg,-1,0,반등 실패 전고점 못 뚫을 것
-d70XQhanW9s,-1,0,오를대로 오른 증시에 고유가
-iI-vRDlSzDU,0,0,반등 진짜일까 - 단타 가능성 혼재
+SBCrZo3gCL4,-1.0,0,쌓여가는 악재 for 코스피
+LyFvZgS3zsA,1.0,0,단기 바닥 가능성 코스피 장기 높게 유지
+DHlz2aQyuoU,-1.0,0,하락 근본 이유 반등 상방 막힘
+xDYmW4iFXcY,0.0,1,게스트: 고점 매수 경험 - 혼재
+kOHx5CtJARg,-1.0,0,반등 실패 전고점 못 뚫을 것
+d70XQhanW9s,-1.0,0,오를대로 오른 증시에 고유가
+iI-vRDlSzDU,0.0,0,반등 진짜일까 - 단타 가능성 혼재
 gMDNkWFa470,,0,엔비디아 순환거래 - 국내 전망 없음
 MWEQi3MaVXk,,0,SK 중복상장 - 시장 전망 없음
-9xlsiZRyHls,-1,0,채권금리로 증시 하락
-gZ_gqNms9JQ,2,0,하이닉스 자사주 코스피 큰 호재
-0fLV7DXwCy0,0,0,바이백으로 증시 안정화 - 중립
-r4f4rW8tx-0,-1,0,금리 튀면 증시 하락
+9xlsiZRyHls,-1.0,0,채권금리로 증시 하락
+gZ_gqNms9JQ,2.0,0,하이닉스 자사주 코스피 큰 호재
+0fLV7DXwCy0,0.0,0,바이백으로 증시 안정화 - 중립
+r4f4rW8tx-0,-1.0,0,금리 튀면 증시 하락
 YjMYJBkvVlE,,0,삼성 배당 - 시장 전망 없음
 T0117kcQWX8,,0,카카오 분할 - 시장 전망 없음
 oEB2eUjMwkg,,0,엔비디아 실적 예상 - 국내 전망 없음
-4dTSBu6SP4s,-1,0,금리 더 올린다
-WSWJoxWiYrk,0,0,횡보 후 상승 가능 겸손하게 - 혼재
-xQwhfDQlFQg,0,0,무너진 코스피 반등 요인도 - 혼재
-ARkYaJHfAWI,-1,0,높은 국채금리 우려
-iTIjcqsGRwM,-1,0,AI속도조절 국채 유가 악재
-Iq333Ibmvk4,0,0,메모리 횡보 돌파구 필요 - 중립
+4dTSBu6SP4s,-1.0,0,금리 더 올린다
+WSWJoxWiYrk,0.0,0,횡보 후 상승 가능 겸손하게 - 혼재
+xQwhfDQlFQg,0.0,0,무너진 코스피 반등 요인도 - 혼재
+ARkYaJHfAWI,-1.0,0,높은 국채금리 우려
+iTIjcqsGRwM,-1.0,0,AI속도조절 국채 유가 악재
+Iq333Ibmvk4,0.0,0,메모리 횡보 돌파구 필요 - 중립
 340aKFGvt08,,0,경유수출 - 시장 전망 없음
 iTG81vNsvjk,,0,에너지 투자 - 국내 지수 전망 없음
-STDYTO6It3M,-1,0,치솟는 금리 증시 반응 미약
-I9-UUuC2lqE,0,0,마이크론 실적 예상 - 중립
-QnCprtL1ik8,-1,0,오픈AI 쇼크 월요일 영향
+STDYTO6It3M,-1.0,0,치솟는 금리 증시 반응 미약
+I9-UUuC2lqE,0.0,0,마이크론 실적 예상 - 중립
+QnCprtL1ik8,-1.0,0,오픈AI 쇼크 월요일 영향
 z1E7W9LEFYQ,,0,프랑스 혼란 - 국내 전망 없음
-1ab1O1erpEw,-1,0,코스피 6000 붕괴 하락장 가능성
-3pAgtfybuQY,-1,0,반등 실패 속절없이 무너짐
-hGApFhkLSDw,-1,0,7% 폭락 외국인 이탈 - 높은 저점 기대도
-GegwvHasjoE,-1,0,의미 있는 반등 안 나올 수도
-UamsPjo4pL0,-1,0,월요일 더 하락 가능성
-ZRcF6P2y9Bo,-2,0,검은월요일 얼마나 떨어질까
-HnCvxsvJxFs,-1,0,투자비 공포 반등 바람
-TEeeyiMAF6E,-1,0,7개월 최저 문제 해결돼야 오름
-DGFnZBWFVjg,1,0,앤트로픽 신고서 호재
-gkleSMwnyjw,2,0,하이닉스 실적 대박 호재
-4uDM5vrNKSA,-2,0,인텔발 검은 월요일
-At99FKgj9rM,0,0,블루웨이브 돈의 흐름 - 혼재
-GoYlxSn29qk,-2,0,AI규제 코스피 5000 위기
-mTym-LZTtNQ,-1,0,검은월요일 우려 반등 바람
+1ab1O1erpEw,-1.0,0,코스피 6000 붕괴 하락장 가능성
+3pAgtfybuQY,-1.0,0,반등 실패 속절없이 무너짐
+hGApFhkLSDw,-1.0,0,7% 폭락 외국인 이탈 - 높은 저점 기대도
+GegwvHasjoE,-1.0,0,의미 있는 반등 안 나올 수도
+UamsPjo4pL0,-1.0,0,월요일 더 하락 가능성
+ZRcF6P2y9Bo,-2.0,0,검은월요일 얼마나 떨어질까
+HnCvxsvJxFs,-1.0,0,투자비 공포 반등 바람
+TEeeyiMAF6E,-1.0,0,7개월 최저 문제 해결돼야 오름
+DGFnZBWFVjg,1.0,0,앤트로픽 신고서 호재
+gkleSMwnyjw,2.0,0,하이닉스 실적 대박 호재
+4uDM5vrNKSA,-2.0,0,인텔발 검은 월요일
+At99FKgj9rM,0.0,0,블루웨이브 돈의 흐름 - 혼재
+GoYlxSn29qk,-2.0,0,AI규제 코스피 5000 위기
+mTym-LZTtNQ,-1.0,0,검은월요일 우려 반등 바람
 N3yrf27fwRw,,0,젠슨황 사건 - 시장 전망 없음
-E3nD-GK71qU,-1,0,엔비디아 7% 하락 AI 악재
+E3nD-GK71qU,-1.0,0,엔비디아 7% 하락 AI 악재
 otI40DgSV8A,,0,비트코인 폭락 - 국내 지수 전망 없음
-9MXwHlep8wQ,-1,0,겁먹은 코스피 두 고비
+9MXwHlep8wQ,-1.0,0,겁먹은 코스피 두 고비
 ssuDsuSzuo4,,0,수능 - 시장 전망 없음
-waz9eTAJIxU,-2,0,코스피 5000 붕괴 심각 추가 조정
-he-PbOpm-b8,-2,0,검은월요일이 온다 AI버블
-BgTV0Hy4y7o,-1,0,증안펀드로 막을 수 있을까
-SAIPXfFPoZM,-1,0,연금 손실 더 심각 추가 하락 우려
-R_iGn4e5EtE,1,0,증안펀드 기대감 지지선 형성
+waz9eTAJIxU,-2.0,0,코스피 5000 붕괴 심각 추가 조정
+he-PbOpm-b8,-2.0,0,검은월요일이 온다 AI버블
+BgTV0Hy4y7o,-1.0,0,증안펀드로 막을 수 있을까
+SAIPXfFPoZM,-1.0,0,연금 손실 더 심각 추가 하락 우려
+R_iGn4e5EtE,1.0,0,증안펀드 기대감 지지선 형성
 Y5QT5HjzQV8,,0,버핏 별세 - 시장 전망 없음
+or2PCM-qxkc,,0,LNG - 시장 전망 없음
+sgx2MZm0V3c,,0,철강업 - 시장 전망 없음
+XWEaWCLG638,1.0,0,HMPV로 큰 하락 없을 것
+kveoLcRmtIo,1.0,0,코스피 3천 돌파 성장동력
+XdEJbwUZzi4,,0,시장 전망 없음
+InqCp5h11Hg,-1.0,0,"불확실성, 반등 약할 수, 상반기 안전 포트"
+6K5SQbXRrNQ,,0,양자컴 급락 서술
+eppIvPLq2Hc,-1.0,0,"금리 공포, 고점 악재 민감"
+lBATelXTgho,-1.0,0,금리 고점마다 조정
+yhccjYh2h9w,,0,시장 전망 없음
+GbZCE0X2Ft4,,0,원전 - 시장 전망 없음
+cRMa1eCD6iU,,0,시장 전망 없음
+OrXh7vCLt7w,,0,시장 전망 없음
+z9t_lMD-Gq8,,0,스타게이트 - 전망 없음
+W4_xxhw_8Bk,,0,딥시크 하락 서술
+ptsS1t1agA8,2.0,0,코스피 5000 기원
+XePVX96lr4c,0.0,0,"미국 나쁘지 않음, 아시아 불리"
+wnKvcLz0RkQ,-1.0,0,추가 관세 악재
+MvgnHyWoPwE,,0,관세 - 전망 없음
+d-e4w-WXAIA,,0,보복관세 - 전망 없음
+xn8cV84B3Ro,,0,상호관세 서술
+tM8ofrTMrxo,-1.0,0,미국 유동성 이탈 가능
+UZKiJRZNi_c,,0,철강관세 - 전망 없음
+DqVMCv4_nNg,2.0,0,"코스피 바닥 가능성, 3천 돌파"
+vdP4_X3OB3I,,0,금값 - 전망 없음
+fgUGWAAPav4,,0,은 - 전망 없음
+GJQqctodUrE,,0,우크라 - 전망 없음
+5mz4eFVf7TI,2.0,0,코스피 4천 금방
+sTXpUjq7Cfk,,0,국방비 - 전망 없음
+K7PXGo7dX0Q,,0,코인 해킹 - 전망 없음
+oqTW1mJ10P4,,0,금리 - 시장 전망 없음
+bwtl_4LT1fA,,0,투자법 일반
+0zlxKqXWi4A,-1.0,0,나스닥 바닥 아니다
+t5vJCBcrKho,0.0,0,침체 우려 부담 vs 반등
+Yu56safp9I0,-1.0,0,"침체 올 것, 증시 조심"
+Q_VvvbJkWkI,-1.0,0,엔캐리 청산 리스크 조심
+KpW5CqtDd-s,,0,홈플러스 - 전망 없음
+6WaEufvRXig,0.0,0,리스크 vs 저점매수 기회
+gbycj-ewPV8,,0,배당주 과세 - 전망 없음
+r5vRe_LfGZk,1.0,0,상법개정 증시 상승 요소
+Fug5E5eScoE,,0,삼성SDI 유증 - 전망 없음
+gOC9xNnFUR4,,0,IPO 비판 - 전망 없음
+QJ8gr3wXSFo,,0,거래정지 - 전망 없음
+30ffe3GI-lY,0.0,0,"횡보, 방향성 미정"
+bZriQHctRc0,,0,유상증자 - 전망 없음
+g92eim_rVk4,,0,국민연금 - 전망 없음
+IAnzQzRRvPI,,0,국민연금 - 전망 없음
+XrwmY743_Uk,-2.0,0,"하락장 시작, 피해라"
+kbwDGSErWZs,1.0,0,관세 발표가 반등신호·바닥 가능성
+P0dwt0kOlds,,0,코스피 구조 문제 - 방향 전망 없음
+Rhb35ivNE7M,0.0,0,관세 결과 지켜봐야
+kuED8G-44uM,-1.0,0,빅테크 추가 하락 여지
+qQ3nRdIkuug,-1.0,0,전고점 돌파 반등 어려움
+c5f4X-CGq2E,1.0,0,다음주 기술적 반등 예상
+07HHhNzxEvk,-1.0,0,"저점매수 부담, 지켜봐야"
+wAT4hYW_-7I,0.0,0,저점 가능성 vs 기대감 소멸
+LT-vE26EfOE,-1.0,0,"장기 악재, 현금 보유"
+mGYa_ck0bYw,1.0,0,90일 유예 동안 증시 좋을 것
+AftugZCz4Oo,,0,방향 전망 없음
+oQzxuet_M50,1.0,0,안도 랠리 가능
+ZrkkXyL9aNs,-1.0,0,트럼프 말에 불안 지속
+8SHGK4tNs20,0.0,0,조정장/하락장 구분 설명
+Mxl7f9KbsK8,-2.0,0,반등 원인 사라져 다시 내려올 것
+GFAKWwTa03s,0.0,0,"파월 해임 위기 아님, 추가 하락 시 대처 어려움"
+ZSUULGXRbqs,,0,달러 - 전망 없음
+xgmdOsME_fA,-1.0,0,"약세장 초기 징후, 포트 조정"
+L5kPGNKbh20,-2.0,0,"더 큰 관세, 반등 없이 붕괴"
+UgwNCjyoe5A,,0,월가 관계 - 전망 없음
+zUESdvToJn8,,0,방위비 - 전망 없음
+lJANPHGtaqA,,0,SKT 유심 - 시장 전망 없음
+QJ1oIqNNMNU,,0,원화절상 - 전망 없음
+McWPjMB_nfk,,0,SKT - 시장 전망 없음
+mv3DHtRPORE,,0,버핏 은퇴 - 전망 없음
+Sv9acS-vuJQ,,1,버핏 주총 통역
+aqZFsUknHw0,,1,버핏 주총 통역
+xvHoPlLPWpU,-1.0,0,주식에서 채권으로 자금 이동 가능
+H9zn9SyApLo,,0,변동성 - 방향 없음
+C5nzcsIFxuU,-1.0,0,지표 시간차 악화
+p-OJYLJ11gc,-1.0,0,스태그플레이션 경고
+fW2IPqqxVxM,0.0,0,확전 아니면 영향 제한
+CqtsheWiKbc,2.0,0,삼성 주도 코스피 상승여력
+la6DcSk7TJA,,0,유상증자 - 전망 없음
+fZZFZe6VaYA,,0,환율 - 전망 없음
+6IEp9lWuJj8,,0,시총1위 투자법
+mQ13aM6KuU4,,0,신용등급 - 전망 없음
+CDlcG03zHUg,-1.0,0,고점 부근 차익실현 압박
+Odl5TX5Q6A4,,0,광물 - 전망 없음
+6Tuv-dNpM7c,,0,원전 - 지수 전망 없음
+gfPLkg6KHOA,,0,중국 - 전망 없음
+p-gK1F46H0E,,0,원전 - 전망 없음
+W_BPEzqACiY,,0,전망 없음
+NKrxR48T8Ug,,0,전망 없음
+bSDxL24pJ8o,0.0,0,"관세 판결 호재, 트럼프 대응 따라"
+qWLfz45ELYM,,0,방산 전시회 - 전망 없음
+Q7PnNunH0A4,,0,경제전망 하향 - 증시 전망 없음
+xHQtS1THpQ8,1.0,0,한국 증시 상승 계기 가능
+nHJvq16jDcM,-1.0,0,"유동성 썰물, V자 반등 어려움"
+2l1WZv4oN1A,-1.0,0,트럼프-머스크 갈등 증시 부담
+l4ZIrpDj7kg,,0,스테이블코인 - 전망 없음
+k-_uF1MiB-0,,0,전망 없음
+qSXI6nxVVQI,,0,추경 수혜 - 지수 전망 없음
+COu680BxJrU,,0,전망 없음
+qLUkfMoiOh0,2.0,0,"국내 증시 크게 갈 조건, 코스피 5천"
+7kqJUeWRdFE,,0,전망 없음
+dqYbZvp-0Lw,,0,원전 섹터 - 지수 전망 없음
+_Rjeig_k79c,-1.0,0,이란 전쟁 증시 최악
+BGO6SBsGzds,-1.0,0,하락 대비 헤지 필요
+YvDAoZ8tlzo,2.0,0,코스피 연말 4000
+nYUnBc0cq6Y,0.0,0,조정 거치며 횡보
+wdGCr2H9R4o,,0,전망 없음
+c4oVtc6UV00,-1.0,0,미-이란 전쟁 충격 가능
+GPxB_lZEkeM,,0,전망 없음
+fP4ETkRaFRw,,0,버핏 이야기
+O9vJDCedGpI,0.0,0,관세 기대감 과도 경계
+L8SM0ieN8X0,-1.0,0,"한국만 하락, 리스크"
+ujE1vz9xbdY,0.0,0,"관세 내성, 시간차 반응 유의"
+uheHczY1OeQ,,0,전망 없음
+FvACciiKGjM,,0,전망 없음
+onB-6pM7yy4,,0,전망 없음
+jDQs4qu-ikA,-1.0,0,증시 안 좋을 수
+y6p6a6EaJ8k,,0,서클 고평가 - 지수 전망 없음
+kjApYvMBpUY,1.0,0,순환매로 코스피 4천
+UxgfqYkiVPc,,0,일본 - 전망 없음
+WlOpcrjiJY4,,1,게스트 인터뷰
+EusbGuCyMBg,,1,게스트 인터뷰
+zs94j8AxSmE,0.0,0,고점 고민 구간
+e4_33VPw56E,,0,관세협상 - 전망 없음
+MLLXt2mvB68,,1,게스트 인터뷰
+zMn4NEmmxeg,,0,전망 없음
+yHv8MnUURt0,,0,방산 기업 - 지수 전망 없음
+VwDR-WB3fqY,2.0,0,삼성 주도 코스피 4000 돌파
+vQF3_EEDxbA,,1,게스트 인터뷰
+t5uDhh9EEwQ,,0,유상증자 - 전망 없음
+wIhkGhCfR8g,,0,버핏 원칙
+oiwcJmhJrVY,-1.0,0,매도세 강해 반등 어려움
+QiJ5IX_D-0Y,,0,전망 없음
+OK9b1Y-rDkk,-1.0,0,"침체 우려, 악재 민감"
+5eaJpMOxZpU,,0,석유화학 - 전망 없음
+qJONDQTm3qc,,0,달러 - 전망 없음
+xCJnobwv5gs,0.0,0,PPI에도 증시 회복
+-DmvxN1EEVI,,0,인텔 - 전망 없음
+WO4Loooq4wk,,0,원전 쇼크 서술
+5jVsI4AT9ak,-1.0,0,"잭슨홀 쎄함, 증시 충격 가능"
+8QvoZ7Xom2o,1.0,0,"금리인하, 위험자산 환호"
+6RcHV90cBfs,,0,정상회담 - 전망 없음
+zfoKREVGfbQ,,0,엔비디아 실적 - 지수 전망 없음
+iQ7bcptEaGk,-2.0,0,모두가 예상하는 하락장 올 수도
+RDft9oVpKJI,,0,전망 없음
+DVAIhG9EB5c,-1.0,0,경기 먼저 꺾이고 증시 나중에
+5n82kbE9U8E,0.0,0,AI 조정
+q65B_UuXQSY,,1,대담 - 전망 없음
+MRnZ74Fe_Ao,1.0,0,코스피 4천 넘을 수도
+DFUnKAxkIKE,,0,통화스와프 - 전망 없음
+rVZkAdWTTqY,0.0,0,"지수 정체 가능, 종목 위주"
+opyNOlqQcYI,0.0,0,외국인 매수 vs 환율 위기
+I2LUVKTclC4,,0,전망 없음
+UgZbjoTxTas,0.0,0,AI 주춤시 위험
+c168cbbRa8E,-1.0,0,"추가 상승 어려움, 하락장 만날 것"
+50vG2etNIHE,1.0,0,환율 하락 시 주식 긍정
+ctVxCQnkhcM,,0,합병설 - 지수 전망 없음
+qDxns-qy57I,0.0,0,"외국인 고점 매도 경계, 아직 아님"
+oJ57DziniR0,0.0,0,미중 협상 따라 변동
+o5Qq3Yzasrw,1.0,0,대형주 랠리 지속 가능
+vPGIDKmB548,2.0,0,코스피 4000 다음주 도달
+MA2pCxgR3nM,0.0,0,"조정 확률 높음, 2차 랠리 가능하나 주의"
+flXa183Fkkg,,0,젠슨황 수혜주 - 지수 전망 없음
+9630fQTsmQQ,1.0,0,"V자 반등 가능, 코스피 4~5천 구조"
+jP6slxFl_JY,0.0,0,"폭발적 상승 없음, 국민연금 여력"
+ww1cO9JGJhw,-1.0,0,고점의 이유없는 하락 조심
+f1M9yCPrko0,0.0,0,1년은 괜찮으나 이후 조정 가능
+_idg7Y4bKP4,,0,AI 버블 논의
+pGE2mmH2s1Y,,0,전망 없음
+xCSs40NQieg,,0,자산주 - 전망 없음
+XV834CcL_VA,,0,PBR 투자법
+biUQcU2ZAXI,,0,전망 없음
+NeEg_zA5Ahw,0.0,0,조정 후 상승 가능
+qyXMu0tBmwM,-1.0,0,"고점 두 번 꺾임, 유동성 바닥"
+j4kFk-0kKyw,,0,테슬라 - 전망 없음
+04EWspRerSs,,0,전망 없음
+5CaW10qouQs,,0,환율 - 증시 전망 없음
+HBZFTCjG6cc,,0,전망 없음
+Q58k3PYpqEE,1.0,0,유턴 자금으로 코스피 상승 원동력
+mX8zoAJ5bSU,,0,전망 없음
+AhGMMpw6c70,,0,은 - 증시 전망 없음
+aLY3A8D1EcQ,1.0,0,내년 한국 증시 유리
+0Q0HWea8pbs,,0,전망 없음
+35baxwifyH4,0.0,0,증시 영향 크지 않을 것
+lVG2hRYbRZ4,-1.0,0,"AI 버블 변동성, 중간선거 해 부진"
+-QTkUf2Jah4,,0,전망 없음
+2wvb6s7qwIc,,0,전망 없음
+h4tb8u48XHE,1.0,0,퇴직연금 유입 장기 상승 압력
+mKe3nAT7B-4,,0,환율 - 증시 전망 없음
+OU-zSrkpoQQ,,0,환율 - 증시 전망 없음
+-dDr0WNjMkw,,0,인플레 일반
+tnvKhjvNX5w,,0,연준의장 - 전망 없음
+CCUPmF-nB80,,0,그린란드 - 전망 없음
+QNsGe7WU02s,1.0,0,"코스피 5000 시대, 정책 우호"
+_FmmRrEwwG8,-1.0,0,"코스피 5천 축하하나 심리적 반등, 고점 진입 경계"
+Jh5Z0Zh4mdc,0.0,0,빅테크 실적 따라 5천 여부
+HzD18EL8-Bo,0.0,0,변동성 최고조 가능
+FLwd97yGfm0,,0,비트코인 - 전망 없음
+cvMngriiriA,,0,MS 실적 - 지수 전망 없음
+baYPQxrnYi4,1.0,0,반도체가 하락장을 상승장으로
+pla3VzMQntY,-1.0,0,"유동성 축소, 코스피 영향"
+_QjymTGZsHY,-1.0,0,"자산 폭락 충격 증시 전이, 조정 가능"
+1aOwkzHvqsQ,-1.0,0,"코스피 5천 붕괴, 반등 어려움"
+y4jt9hrpql8,-1.0,0,유동성 좋지 않다는 증거
+_0N1OKDl6yo,0.0,0,"외국인 매도 vs 개인 매수, 결과 미정"
+ZYgsSjpDquE,,0,빗썸 - 전망 없음
+cXYDceBYfUA,1.0,0,미국 유동성 회복 호재
+SuNKw9Fkm50,0.0,0,"회사채 과열 신호, 당장은 애매"
+mAKOTR0cNrA,-1.0,0,딥시크 발표 시 미국증시 위험
+wmoUflfgsFc,1.0,0,코스피 한 번 더 상승 가능
+qjBT9zkZ29c,,0,유가 - 전망 없음
+J-d8_L50pYw,0.0,0,오픈AI 악재 반응 제한
+Td-rRVm_7ms,2.0,0,코스피 상반기 8천
+Vyx9MZHwtqQ,0.0,0,전쟁 영향 예상 불가
+H2gmVRHvWqE,-1.0,0,중동 확전 증시 악영향
+znT99_Dbc5Y,1.0,0,지도부 제거로 우려보다 나은 상황
+nj15KEBb6AE,0.0,0,"유가 상승에도 증시 버팀, 대응 준비"
+t_M9k9IvBJw,0.0,0,단기 조정 불가피하나 저가매수세 강해 얕을 것
+ZWLMnvcPcgo,0.0,0,V자 예단 말고 분할 저가매수
+C5ZEjaxb8Ok,,1,게스트 대담
+8b_HulobJuI,2.0,0,"코스피 반등 예상, 2배 인덱스 매수"
+HSayIiA1E5M,-1.0,0,전쟁·AI 대출 악영향
+5mNkxNedv8s,,1,게스트 대담
+WX6TLn1bwDA,-1.0,0,금리 인상 경종 우려
+PTBunr_E9H0,-1.0,0,"아시아 불리, 미국 주식이 나을 수"
+5ORWzaWdEcY,,1,게스트 대담
+_9BcgqsIttA,,1,게스트 대담
+2Y2vVOTPKzc,0.0,0,"악재 둔감해질 것, 변동성"
+ZEtFbaAluU8,,1,게스트 대담
+7vWUQWf21d4,1.0,0,유가로 증시 하락은 드묾
+AlAScNUswEU,,0,AI 투자 - 지수 전망 없음
+fSBOnLU8Phw,-1.0,0,유가 장기화 시 조정 가능성 높음
+DvVcakRqfZA,-1.0,0,증시 우려
+6qAXJup3i8Q,-1.0,0,"이번 전쟁 위험, 하락장 언급"
+wEao1n_1BgQ,,0,전망 없음
+16cUZJBm87M,-1.0,0,"외국인 지속 매도, 좋지 않음"
+Ts7dyySXe9g,-1.0,0,지상전 시 증시 발작 가능
+xhs85KoSIwo,-1.0,0,반등 기미 없음
+5k7mKfT6fSE,1.0,0,"반등 나올 때, 바닥 기회"
+tMY30HnCdXc,-1.0,0,"휴전 기대 소멸, 전쟁 장기화"
+lzGYxITMJD8,,0,주식 교육
+V_2Z-9bTa-Q,1.0,0,협상 뉴스가 반등 트리거
+flY9rxu0g38,,0,주식 교육
+vSYuYBXoTMc,2.0,0,"휴전, 강한 지지선, 6천 향해"
+APYsNI0wh00,0.0,0,하방 지지 vs 콘탱고 경계
+HW5pXqCZviI,,0,주식 교육
+cCSXBEJdPIY,0.0,0,우려가 하락 결정 아님
+2YFCWQi3fls,0.0,0,오를 때 리스크 감당
+9iEJPzLxkSA,1.0,0,"가짜상승 아님, AI 랠리 재개"
+kq25BkgwD6g,,0,주식 교육
+FE_lxrJV89s,0.0,0,과하지만 수급상 오를 수밖에
+LigzJv7JsP0,,0,테슬라 - 전망 없음
+LF7m5yzvAEo,,0,주식 교육
+8HLbZv2-MuU,1.0,0,"증시 분위기 좋음, 반도체 좋을 것"
+7CkQ_2-gMpw,0.0,0,당장 영향 없음
+62Wcke1QVqI,0.0,0,빅테크 실적 관문
+K5pQAO6eluA,-1.0,0,유가 100달러 장기화 시 하락 위험
+0XQsqOIZc_Q,,0,주식 교육
+g89DMWxr6x4,0.0,0,"버핏 경고 소개, 시기 미정"
+B3u_bRpahVk,1.0,0,전쟁 중에도 증시 상승
+cC3PUmYOjx8,1.0,0,"코스피 7700~1만 가능, 과열 느낌"
+63ZRAiS3s4A,1.0,0,코스피 8500~9천 근거 실적
+xWedAldNX_M,,0,해저케이블 - 전망 없음
+KjtPYBbxKaE,1.0,0,"코스피 미쳤다 어서 타, 약간 과열"
+zPQx35YWJ38,-1.0,0,"단기 과열, 외국인 엑시트 위험"
+1yzz-t4BEc4,0.0,0,"정책 발언 쇼크, 조정 시 저가매수 유입"
+ZdmoIeZr5Q4,0.0,0,외국인 매도는 리밸런싱
+mJ20VSBfRQA,,0,삼성 파업 - 지수 전망 없음
+Gn1ykZ0LkvQ,1.0,0,파업 피해 적어 긍정 전환
+QrVT8FViwaU,-1.0,0,10% 조정에도 매수 타이밍 아님
+5jNcLQL_zQI,0.0,0,엔비디아 실적에 운명
+mcfSIpaw5-Y,0.0,0,급등했으나 비쌀 때 사지 말라
+RpTJliyWdRs,,0,레버리지 ETF 위험 - 지수 전망 없음
+F4hLU_Seh3M,,0,마이크론 - 지수 전망 없음
+H9c72Dqb8GI,0.0,0,코스피 쏠림 설명
+20xGQwVGknE,-1.0,0,소수 종목 쏠림 안 좋은 신호
+O6LHJXglygU,2.0,0,코스피 1만 6월 내
+PuE-VTXnnUs,0.0,0,"코인 하락, 주식 양호"
+5gzDHdRJMBw,-1.0,0,"트리거시 큰 조정, 외국인 계속 매도"
+kclBKkFjZvo,-1.0,0,"과열장 변동성, 고점 타이밍"
+2QcF-ytU0W0,,0,빅테크 유증 - 전망 없음
+nIU_5g2F2Es,0.0,0,"충격 적기 기대, 외국인 매도 부담"
+0DdOIhaumYI,,0,리먼 - 전망 없음
+BWg2eUVflPs,,0,스페이스X - 전망 없음
+qgrbRp3fAHE,,0,비트코인 - 전망 없음

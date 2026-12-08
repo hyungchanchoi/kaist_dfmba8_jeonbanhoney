@@ -10,6 +10,10 @@ SENT_SPLIT_RE = re.compile(r"(?<=[.?!])\s+")           # 마침표/물음표/느
 GUEST_RE = re.compile(
     r"ft\.\s*[^)]*?(박사|센터장|기자|교수|대표|이사|연구원|애널리스트|위원|소장|팀장)"
 )
+# 문장부호가 없는 자동 자막용: 종결 어미 뒤의 공백에서 자릅니다.
+_ENDINGS = ["니다", "어요", "아요", "에요", "예요", "해요", "돼요", "네요", "군요", "거든요", "는데요", "고요", "죠",
+            "래요", "세요", "겠다", "었다", "았다", "이다", "한다"]
+ENDING_SPLIT_RE = re.compile("(?:" + "|".join(f"(?<={e})" for e in _ENDINGS) + r")\s+")
 
 
 def clean_transcript(text: str) -> str:
@@ -19,8 +23,17 @@ def clean_transcript(text: str) -> str:
 
 
 def split_sentences(text: str) -> list[str]:
-    """정리된 텍스트를 문장으로 나눕니다. 한 글자짜리 조각은 버립니다."""
-    return [s.strip() for s in SENT_SPLIT_RE.split(text) if len(s.strip()) > 1]
+    """정리된 텍스트를 문장으로 나눕니다. 한 글자짜리 조각은 버립니다.
+
+    문장부호가 거의 없는 자막(1,000자당 1개 미만)은 종결 어미(~니다, ~어요, ~죠 ...) 기준으로 나눕니다.
+    """
+    if len(text) >= 200 and len(re.findall(r"[.?!]", text)) * 1000 < len(text):
+        parts = ENDING_SPLIT_RE.split(text)
+    else:
+        parts = SENT_SPLIT_RE.split(text)
+    # 문장부호가 군데군데 빠져 300자를 넘는 조각도 종결 어미로 한 번 더 나눕니다.
+    parts = [q for p in parts for q in (ENDING_SPLIT_RE.split(p) if len(p) > 300 else [p])]
+    return [s.strip() for s in parts if len(s.strip()) > 1]
 
 
 def is_guest_video(title: str) -> bool:

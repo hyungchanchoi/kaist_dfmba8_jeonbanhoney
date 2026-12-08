@@ -140,25 +140,38 @@ def cluster_ols(y, X, groups) -> dict:
 
 
 def finbert_sentence_scores(sentences: pd.DataFrame, cache_path: Path | None = None,
-                            batch_size: int = 64) -> pd.DataFrame:
-    """문장마다 KR-FinBert-SC 의 긍정·중립·부정 확률. cache_path 가 있으면 재사용합니다.
+                            batch_size: int = 64, only: pd.Series | None = None) -> pd.DataFrame:
+    """문장마다 KR-FinBert-SC 의 긍정·중립·부정 확률.
 
+    cache_path 가 있으면 문장 원문을 열쇠로 재사용하고, 캐시에 없는 문장만 새로 계산해 캐시에 더합니다.
+    only(불리언 마스크)를 주면 그 문장만 새로 계산합니다(나머지는 캐시에 없으면 빈칸). CPU 에서 수만 문장을
+    모두 돌리면 몇 시간이 걸리므로, 분석에 쓰는 시장·종목 언급 문장만 계산할 때 씁니다.
     transformers, torch 가 필요합니다(pip install -e ".[nlp]").
     """
+    labels = ["negative", "neutral", "positive"]
+    cache = pd.DataFrame(columns=["sentence", *labels])
     if cache_path is not None and Path(cache_path).exists():
-        return pd.read_csv(cache_path)
-    try:
-        from transformers import pipeline
-    except ImportError as exc:  # pragma: no cover - 선택 의존성
-        raise RuntimeError('FinBERT 에는 transformers, torch 가 필요합니다: pip install -e ".[nlp]"') from exc
-    clf = pipeline("text-classification", model=FINBERT_MODEL, top_k=None, truncation=True, max_length=256)
-    res = clf(sentences["sentence"].astype(str).tolist(), batch_size=batch_size)
-    probs = pd.DataFrame([{d["label"]: d["score"] for d in r} for r in res])
-    out = pd.concat([sentences[["video_id", "sent_idx"]].reset_index(drop=True), probs], axis=1)
-    if cache_path is not None:
-        Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
-        out.to_csv(cache_path, index=False)
-    return out
+        cache = pd.read_csv(cache_path)
+        if "sentence" not in cache.columns:  # 옛 캐시(video_id, sent_idx 열쇠)는 쓰지 않습니다.
+            cache = pd.DataFrame(columns=["sentence", *labels])
+    cache = cache.drop_duplicates("sentence")[["sentence", *labels]]
+    pool = sentences if only is None else sentences[only.to_numpy()]
+    todo = sorted(set(pool["sentence"].astype(str)) - set(cache["sentence"].astype(str)), key=len)
+    if todo:
+        try:
+            from transformers import pipeline
+        except ImportError as exc:  # pragma: no cover - 선택 의존성
+            raise RuntimeError('FinBERT 에는 transformers, torch 가 필요합니다: pip install -e ".[nlp]"') from exc
+        clf = pipeline("text-classification", model=FINBERT_MODEL, top_k=None, truncation=True, max_length=256)
+        res = clf(todo, batch_size=batch_size)
+        new = pd.DataFrame([{d["label"]: d["score"] for d in r} for r in res])
+        new.insert(0, "sentence", todo)
+        cache = pd.concat([cache, new[["sentence", *labels]]], ignore_index=True)
+        if cache_path is not None:
+            Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
+            cache.to_csv(cache_path, index=False)
+    s = sentences[["video_id", "sent_idx", "sentence"]].astype({"sentence": str})
+    return s.merge(cache, on="sentence", how="left")[["video_id", "sent_idx", *labels]]
 
 
 def video_tone_table(sentences: pd.DataFrame, finbert: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -220,7 +233,7 @@ def run_pilot(videos: pd.DataFrame, sentences: pd.DataFrame, stance: pd.DataFram
                "period": [str(v["event_date"].min()), str(v["event_date"].max())],
                "stance_counts": {str(int(s)): int(c) for s, c in main["stance"].value_counts().sort_index().items()},
                "finbert_label_share": {c: _r(x, 3) for c, x in scored[["positive", "neutral", "negative"]]
-                                       .idxmax(axis=1).value_counts(normalize=True).items()}}
+                                       .dropna().idxmax(axis=1).value_counts(normalize=True).items()}}
     signals = ["stance", "finbert_mkt"]
     R["method_corr_spearman"] = main[["stance", "finbert_mkt", "dict_mkt", "finbert_all", "dict_all"]].corr(
         "spearman").round(2).to_dict()
