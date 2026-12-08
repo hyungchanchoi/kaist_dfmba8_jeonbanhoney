@@ -123,11 +123,14 @@ python -m jeoningu validate                  # 라벨러 간 일치도(kappa)와
 
 ```bash
 pip install -e ".[dev,nlp]"
-pytest -q                                                   # 테스트 56개 통과 확인
+pytest -q                                                   # 테스트 67개 통과 확인
 python -m jeoningu preprocess --videos data/raw/videos.csv  # data/interim/sentences.csv
 export HF_HUB_DISABLE_XET=1                                 # FinBERT 다운로드가 멈추지 않게
 python -m jeoningu pilot --videos data/raw/videos.csv       # 시장 수준 → outputs/pilot/
 python -m jeoningu pilot-stock --videos data/raw/videos.csv # 종목 수준 → outputs/pilot_stock/
+python -m jeoningu pilot-osc --videos data/raw/videos.csv   # 전망 ↔ 과매수·과매도 → outputs/pilot_osc/
+python -m jeoningu opinions --videos data/raw/videos.csv    # 견해 문장 → outputs/opinions/
+python -m jeoningu osc-text --videos data/raw/videos.csv    # 발언 시점·텍스트 ↔ 과매수·과매도 → outputs/osc_text/
 ```
 
 **5. 결과가 같게 나오는 조건**

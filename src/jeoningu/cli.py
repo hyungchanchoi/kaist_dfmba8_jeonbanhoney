@@ -277,19 +277,11 @@ def cmd_pilot_stock(cfg: Config, args) -> None:
     print(f"결과: {Path(args.out)}")
 
 
-def cmd_pilot_osc(cfg: Config, args) -> None:
-    """과매수·과매도 지표 기준 분석. OHLC 는 data/interim/ohlc_daily.csv 에 캐시합니다."""
-    import json
-
-    from .analysis.oscillators import run_oscillator
-
-    videos = _load_videos(cfg, args.videos)
-    videos = videos[videos["transcript_status"] == "success"].drop(columns=["transcript", "description"],
-                                                                     errors="ignore")
-    mstance, sstance = _read(Path(args.stance)), _read(Path(args.stock_stance))
+def _load_ohlc(cfg: Config, videos: pd.DataFrame, codes, refresh: bool = False) -> dict:
+    """일별 OHLC(코스피·코스닥·종목). data/interim/ohlc_daily.csv 에 캐시합니다."""
     cache = cfg.root / "data/interim/ohlc_daily.csv"
-    tickers = sorted({"^KS11", "^KQ11", *sstance.loc[sstance["stance"].notna(), "code"]})
-    if cache.exists() and not args.refresh:
+    tickers = sorted({"^KS11", "^KQ11", *codes})
+    if cache.exists() and not refresh:
         raw = pd.read_csv(cache, parse_dates=["Date"])
     else:
         import yfinance as yf
@@ -304,7 +296,45 @@ def cmd_pilot_osc(cfg: Config, args) -> None:
             parts.append(h.rename_axis("Date").reset_index().assign(ticker=tic))
         raw = pd.concat(parts)
         _write(raw, cache)
-    ohlc = {t: g.set_index("Date")[["Open", "High", "Low", "Close"]].sort_index() for t, g in raw.groupby("ticker")}
+    return {t: g.set_index("Date")[["Open", "High", "Low", "Close"]].sort_index() for t, g in raw.groupby("ticker")}
+
+
+def cmd_osc_text(cfg: Config, args) -> None:
+    """발언 시점·텍스트 데이터 ↔ 과매수·과매도 지표. pilot, pilot-stock, opinions 결과를 읽습니다."""
+    import json
+
+    from .analysis.osc_text import run_osc_text
+
+    videos = _load_videos(cfg, args.videos)
+    videos = videos[videos["transcript_status"] == "success"].drop(columns=["transcript", "description"],
+                                                                     errors="ignore")
+    scores = _read(Path(args.scores))
+    opinions = _read(Path(args.opinions)) if Path(args.opinions).exists() else None
+    stock = _read(Path(args.stock_obs)) if Path(args.stock_obs).exists() else None
+    codes = stock["code"].dropna().unique() if stock is not None else []
+    ohlc = _load_ohlc(cfg, videos, codes, args.refresh)
+    if stock is not None:
+        stock = stock[stock["code"].isin(ohlc)]
+    res = run_osc_text(videos, scores, opinions, stock, ohlc, args.out)
+    with open(Path(args.out) / "osc_text_results.json", "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1, default=str)
+    print(pd.DataFrame(res["upload"]["states"]).to_string(index=False))
+    print(pd.DataFrame(res["upload"]["levels"]).to_string(index=False))
+    print(res["upload"]["weekly"])
+    print(f"결과: {Path(args.out)}")
+
+
+def cmd_pilot_osc(cfg: Config, args) -> None:
+    """과매수·과매도 지표 기준 분석. OHLC 는 data/interim/ohlc_daily.csv 에 캐시합니다."""
+    import json
+
+    from .analysis.oscillators import run_oscillator
+
+    videos = _load_videos(cfg, args.videos)
+    videos = videos[videos["transcript_status"] == "success"].drop(columns=["transcript", "description"],
+                                                                     errors="ignore")
+    mstance, sstance = _read(Path(args.stance)), _read(Path(args.stock_stance))
+    ohlc = _load_ohlc(cfg, videos, sstance.loc[sstance["stance"].notna(), "code"], args.refresh)
     res = run_oscillator(mstance, sstance, videos, ohlc, args.out)
     with open(Path(args.out) / "osc_results.json", "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1, default=str)
@@ -407,6 +437,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--out", default="outputs/pilot_osc")
     s.add_argument("--refresh", action="store_true", help="캐시를 무시하고 가격을 다시 받기")
     s.set_defaults(fn=cmd_pilot_osc)
+
+    s = sub.add_parser("osc-text", help="발언 시점·텍스트(톤·견해 문장)를 과매수·과매도 지표와 비교")
+    s.add_argument("--videos", help="수집 결과 CSV(기본: paths.raw_videos)")
+    s.add_argument("--scores", default="outputs/pilot/video_scores.csv", help="pilot 의 영상별 점수")
+    s.add_argument("--opinions", default="outputs/opinions/opinion_summary.csv", help="opinions 의 영상별 요약")
+    s.add_argument("--stock-obs", default="outputs/pilot_stock/stock_observations.csv", help="pilot-stock 관측치")
+    s.add_argument("--out", default="outputs/osc_text")
+    s.add_argument("--refresh", action="store_true", help="캐시를 무시하고 가격을 다시 받기")
+    s.set_defaults(fn=cmd_osc_text)
 
     s = sub.add_parser("label-sample", help="사람 라벨링용 문장 표본 만들기")
     s.add_argument("--n", type=int, default=100)
